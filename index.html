@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог одежды</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f4f4; margin: 0; }
+        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        img { width: 100%; border-radius: 10px; height: 200px; object-fit: cover; }
+        h3 { margin: 10px 0 5px 0; }
+        p { color: #666; margin: 0 0 15px 0; }
+        button { width: 100%; padding: 12px; background: #2481cc; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7" alt="Hoodie">
+        <h3>Oversize худи Black</h3>
+        <p>Цена: 3500 руб.</p>
+        <button onclick="sendOrder('Oversize худи Black')">Заказать</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Разворачиваем мини-апп на весь экран
+
+        function sendOrder(item) {
+            // Отправляем данные в бота и закрываем WebApp
+            tg.sendData(JSON.stringify({ "item": item }));
+            tg.close();
+        }
+    </script>
+</body>
+</html>
